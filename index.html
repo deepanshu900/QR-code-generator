@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Generator</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- Three Dots Menu -->
+            <div class="menu-dots" id="menuDots">
+                <button class="dots-btn" onclick="toggleMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <div class="dropdown-menu" id="dropdownMenu">
+                    <a href="index.html" class="dropdown-item">
+                        <span>🏠</span> QR Generator
+                    </a>
+                    <a href="login.html" class="dropdown-item">
+                        <span>🔐</span> Login
+                    </a>
+                    <a href="forgot.html" class="dropdown-item">
+                        <span>🔑</span> Forgot Password
+                    </a>
+                </div>
+            </div>
+            <h2>
+                <svg class="qr-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 3H8V8H3V3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M3 16H8V21H3V16Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16 3H21V8H16V3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16 16H21V21H16V16Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M9 9H15V15H9V9Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M10 10H14V14H10V10Z" fill="currentColor"/>
+                    <path d="M9 16H11V18H9V16Z" fill="currentColor"/>
+                    <path d="M13 16H15V18H13V16Z" fill="currentColor"/>
+                    <path d="M13 18H15V19H13V18Z" fill="currentColor"/>
+                    <path d="M18 9H19V11H18V9Z" fill="currentColor"/>
+                    <path d="M18 12H20V13H18V12Z" fill="currentColor"/>
+                    <path d="M18 15H19V16H18V15Z" fill="currentColor"/>
+                </svg>
+                QR Code Generator
+            </h2>
+            <div class="nav-links">
+                <a href="signup.html" class="btn btn-signup">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header>
+            <h1>
+                <svg class="qr-icon-large" width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 3H8V8H3V3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M3 16H8V21H3V16Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16 3H21V8H16V3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16 16H21V21H16V16Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M9 9H15V15H9V9Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M10 10H14V14H10V10Z" fill="currentColor"/>
+                    <path d="M9 16H11V18H9V16Z" fill="currentColor"/>
+                    <path d="M13 16H15V18H13V16Z" fill="currentColor"/>
+                    <path d="M13 18H15V19H13V18Z" fill="currentColor"/>
+                    <path d="M18 9H19V11H18V9Z" fill="currentColor"/>
+                    <path d="M18 12H20V13H18V12Z" fill="currentColor"/>
+                    <path d="M18 15H19V16H18V15Z" fill="currentColor"/>
+                </svg>
+                QR Code Generator
+            </h1>
+            <p class="subtitle">Generate QR codes from text, URLs, and more</p>
+        </header>
+
+        <main>
+            <div class="qr-form-section">
+                <form id="qr-form">
+                    <div class="form-group">
+                        <label for="qr-type">QR Code Type:</label>
+                        <select id="qr-type" name="qr_type">
+                            <option value="text">Text</option>
+                            <option value="url">URL</option>
+                            <option value="vcard">vCard (Contact)</option>
+                            <option value="wifi">WiFi Credentials</option>
+                            <option value="email">Email</option>
+                        </select>
+                    </div>
+
+                    <!-- Text/URL Input -->
+                    <div class="input-group" id="text-url-group">
+                        <label for="input-text">Enter text or URL:</label>
+                        <textarea 
+                            id="input-text" 
+                            name="text"
+                            rows="4"
+                            placeholder="Type your text or paste a URL here..."
+                            required
+                        ></textarea>
+                    </div>
+
+                    <!-- vCard Input -->
+                    <div class="input-group hidden" id="vcard-group">
+                        <label for="vcard-name">Name:</label>
+                        <input type="text" id="vcard-name" placeholder="John Doe">
+                        
+                        <label for="vcard-phone">Phone:</label>
+                        <input type="tel" id="vcard-phone" placeholder="+1234567890">
+                        
+                        <label for="vcard-email">Email:</label>
+                        <input type="email" id="vcard-email" placeholder="john@example.com">
+                        
+                        <label for="vcard-org">Organization (optional):</label>
+                        <input type="text" id="vcard-org" placeholder="Company Name">
+                    </div>
+
+                    <!-- WiFi Input -->
+                    <div class="input-group hidden" id="wifi-group">
+                        <label for="wifi-ssid">Network Name (SSID):</label>
+                        <input type="text" id="wifi-ssid" placeholder="MyWiFiNetwork">
+                        
+                        <label for="wifi-password">Password:</label>
+                        <input type="text" id="wifi-password" placeholder="YourWiFiPassword">
+                        
+                        <label for="wifi-security">Security Type:</label>
+                        <select id="wifi-security">
+                            <option value="WPA">WPA/WPA2</option>
+                            <option value="WEP">WEP</option>
+                            <option value="nopass">No Password</option>
+                        </select>
+                    </div>
+
+                    <!-- Email Input -->
+                    <div class="input-group hidden" id="email-group">
+                        <label for="email-to">To:</label>
+                        <input type="email" id="email-to" placeholder="recipient@example.com">
+                        
+                        <label for="email-subject">Subject:</label>
+                        <input type="text" id="email-subject" placeholder="Email Subject">
+                        
+                        <label for="email-body">Body:</label>
+                        <textarea id="email-body" rows="3" placeholder="Email body text"></textarea>
+                    </div>
+
+                    <div class="form-options">
+                        <label>
+                            <input type="checkbox" id="save-qr" checked> Save to history
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="generate-btn">
+                        <span class="btn-text">Generate QR Code</span>
+                        <span class="btn-loading hidden">Generating...</span>
+                    </button>
+                </form>
+            </div>
+
+            <div class="qr-result-section">
+                <div id="qr-container" class="qr-container">
+                    <div class="qr-placeholder">
+                        <p>Your QR code will appear here</p>
+                    </div>
+                </div>
+
+                <div id="qr-controls" class="qr-controls hidden">
+                    <button id="download-btn" class="btn btn-secondary">Download PNG</button>
+                    <button id="clear-btn" class="btn btn-outline">Clear</button>
+                </div>
+
+                <div id="error-message" class="error-message hidden"></div>
+            </div>
+        </main>
+
+        <div class="history-section">
+            <div class="history-header">
+                <h2>Generation History</h2>
+                <button id="refresh-history" class="btn btn-small">Refresh</button>
+            </div>
+            <div id="history-list" class="history-list">
+                <p class="empty-state">No history yet. Generate your first QR code!</p>
+            </div>
+        </div>
+        
+        <!-- Sign Up Button Section -->
+        <div class="signup-section">
+            <div class="signup-box">
+                <h3>New to QR Code Generator?</h3>
+                <p>Create an account to save your QR codes and access your history anytime!</p>
+                <a href="signup.html" class="btn btn-signup-large">Create Account - Sign Up</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- QRCode.js Library - Multiple CDN fallbacks -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js" 
+            onerror="loadQRLibraryFallback()"></script>
+    <script>
+        // Fallback CDN loader function
+        function loadQRLibraryFallback() {
+            console.log('Primary CDN failed, trying fallback...');
+            const script = document.createElement('script');
+            script.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.3/qrcode.min.js';
+            script.onerror = function() {
+                console.log('Fallback CDN failed, trying third option...');
+                const script2 = document.createElement('script');
+                script2.src = 'https://unpkg.com/qrcode@1.5.3/build/qrcode.min.js';
+                script2.onerror = function() {
+                    console.error('All CDNs failed. Using API fallback.');
+                };
+                document.head.appendChild(script2);
+            };
+            document.head.appendChild(script);
+        }
+        
+        // Wait for library to load
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                if (typeof QRCode === 'undefined') {
+                    console.warn('QRCode library not loaded from CDN. Using API fallback.');
+                } else {
+                    console.log('QRCode library loaded successfully');
+                }
+            }, 1000);
+        });
+    </script>
+    <script src="app.js"></script>
+    <script>
+        // Toggle dropdown menu
+        function toggleMenu() {
+            const menu = document.getElementById('dropdownMenu');
+            menu.classList.toggle('show');
+        }
+        
+        // Close menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const menuDots = document.getElementById('menuDots');
+            const dropdownMenu = document.getElementById('dropdownMenu');
+            if (!menuDots.contains(event.target)) {
+                dropdownMenu.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>
+

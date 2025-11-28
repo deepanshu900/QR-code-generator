@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - QR Code Generator</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- Three Dots Menu -->
+            <div class="menu-dots" id="menuDots">
+                <button class="dots-btn" onclick="toggleMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <div class="dropdown-menu" id="dropdownMenu">
+                    <a href="index.html" class="dropdown-item">
+                        <span>🏠</span> QR Generator
+                    </a>
+                    <a href="login.html" class="dropdown-item">
+                        <span>🔐</span> Login
+                    </a>
+                    <a href="forgot.html" class="dropdown-item">
+                        <span>🔑</span> Forgot Password
+                    </a>
+                </div>
+            </div>
+            <h2>
+                <svg class="qr-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 3H8V8H3V3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M3 16H8V21H3V16Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16 3H21V8H16V3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16 16H21V21H16V16Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M9 9H15V15H9V9Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M10 10H14V14H10V10Z" fill="currentColor"/>
+                    <path d="M9 16H11V18H9V16Z" fill="currentColor"/>
+                    <path d="M13 16H15V18H13V16Z" fill="currentColor"/>
+                    <path d="M13 18H15V19H13V18Z" fill="currentColor"/>
+                    <path d="M18 9H19V11H18V9Z" fill="currentColor"/>
+                    <path d="M18 12H20V13H18V12Z" fill="currentColor"/>
+                    <path d="M18 15H19V16H18V15Z" fill="currentColor"/>
+                </svg>
+                QR Code Generator
+            </h2>
+            <div class="nav-links">
+                <a href="signup.html" class="btn btn-signup">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>
+                    <svg class="qr-icon-large" width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 3H8V8H3V3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M3 16H8V21H3V16Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M16 3H21V8H16V3Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M16 16H21V21H16V16Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9 9H15V15H9V9Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M10 10H14V14H10V10Z" fill="currentColor"/>
+                        <path d="M9 16H11V18H9V16Z" fill="currentColor"/>
+                        <path d="M13 16H15V18H13V16Z" fill="currentColor"/>
+                        <path d="M13 18H15V19H13V18Z" fill="currentColor"/>
+                        <path d="M18 9H19V11H18V9Z" fill="currentColor"/>
+                        <path d="M18 12H20V13H18V12Z" fill="currentColor"/>
+                        <path d="M18 15H19V16H18V15Z" fill="currentColor"/>
+                    </svg>
+                    QR Code Generator
+                </h1>
+                <h2>Sign Up</h2>
+                <p>Create your account to start generating QR codes</p>
+            </div>
+
+            <div id="flash-messages" class="flash-messages"></div>
+
+            <form method="POST" action="http://localhost:5000/signup" class="auth-form" id="signup-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        name="username" 
+                        required 
+                        autofocus
+                        placeholder="Choose a username"
+                        autocomplete="username"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        required
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        required
+                        minlength="6"
+                        placeholder="At least 6 characters"
+                        autocomplete="new-password"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm_password">Confirm Password</label>
+                    <input 
+                        type="password" 
+                        id="confirm_password" 
+                        name="confirm_password" 
+                        required
+                        placeholder="Confirm your password"
+                        autocomplete="new-password"
+                    >
+                </div>
+
+                <button type="submit" class="btn btn-primary">Sign Up</button>
+            </form>
+
+            <div class="auth-links">
+                <a href="login.html">Already have an account? Login</a>
+            </div>
+            
+            <!-- Sign Up Button (Highlighted) -->
+            <div class="signup-button-container">
+                <a href="signup.html" class="btn btn-signup-large active">Sign Up</a>
+            </div>
+            
+            <!-- Navigation Links -->
+            <div class="page-navigation">
+                <h3>Quick Links:</h3>
+                <div class="nav-buttons">
+                    <a href="login.html" class="nav-btn">Login</a>
+                    <a href="signup.html" class="nav-btn signup-btn active">Sign Up</a>
+                    <a href="forgot.html" class="nav-btn">Forgot Password</a>
+                    <a href="index.html" class="nav-btn">Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="auth.js"></script>
+    <script>
+        // Toggle dropdown menu
+        function toggleMenu() {
+            const menu = document.getElementById('dropdownMenu');
+            menu.classList.toggle('show');
+        }
+        
+        // Close menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const menuDots = document.getElementById('menuDots');
+            const dropdownMenu = document.getElementById('dropdownMenu');
+            if (!menuDots.contains(event.target)) {
+                dropdownMenu.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>
+
